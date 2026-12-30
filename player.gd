@@ -28,10 +28,17 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 func _unhandled_input(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		
+		if event.is_action_pressed("flashlight"):
+				flashlight.visible = not flashlight.visible
+					
 		if event is InputEventMouseMotion:
+			
+			
 			if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-				rotate_y(-event.relative.y * mouse_sensitivity)
+				rotate_y(-event.relative.x * mouse_sensitivity)
 				
 				head.rotate_x(-event.relative.y * mouse_sensitivity)
 				
@@ -41,15 +48,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					deg_to_rad(80)
 								)
 
-				if event.is_action_pressed("ui_cancel"):
-					Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				
 				
 				if event is InputEventMouseButton:
 					if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 						Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-				
-				if event.is_action_pressed("flashlight"):
-					flashlight.visivle = not flashlight.visible
+	
 				
 				if event.is_action_pressed("interact"):
 					if raycast.is_colliding():
